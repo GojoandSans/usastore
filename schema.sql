@@ -9,9 +9,10 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   product_id INTEGER NOT NULL REFERENCES products(id),
-  quantity INTEGER NOT NULL,
+  quantity INTEGER NOT NULL CHECK (quantity > 0),
   total REAL NOT NULL,
-  customer_name TEXT,
+  customer_name TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'placed',
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX IF NOT EXISTS idx_products_visible ON products (active, stock);
