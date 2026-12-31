@@ -1,6 +1,5 @@
 [build]
   publish = "."
-  functions = "netlify/functions"
 
 [[redirects]]
   from = "/"
@@ -8,16 +7,6 @@
   status = 200
 
 [[redirects]]
-  from = "/api/products"
-  to = "/.netlify/functions/products"
-  status = 200
-
-[[redirects]]
-  from = "/api/orders"
-  to = "/.netlify/functions/orders"
-  status = 200
-
-[[redirects]]
-  from = "/api/admin"
-  to = "/.netlify/functions/admin"
+  from = "/api/*"
+  to = "https://REPLACE-WITH-RENDER-URL/api/:splat"
   status = 200
